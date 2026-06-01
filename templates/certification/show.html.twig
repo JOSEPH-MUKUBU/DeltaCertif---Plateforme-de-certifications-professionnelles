@@ -1,0 +1,202 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ certification.nom }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="page-shell min-h-screen py-8">
+    <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto space-y-6">
+            <section class="soft-card p-5 md:p-6">
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <div class="flex-1">
+                        <p class="text-xs uppercase tracking-[0.2em] text-slate-500 mb-2">Fiche certification</p>
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">{{ certification.nom }}</h1>
+                        <p class="text-slate-600 mb-4">Organisme: <span class="font-semibold text-slate-900">{{ certification.organisme.getLabel() }}</span></p>
+
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="badge {{ certification.niveau.getBadgeClass() }}">{{ certification.niveau.getLabel() }}</span>
+                            <span class="badge bg-slate-100 text-slate-700">{{ certification.categorie.getLabel() }}</span>
+                            <span class="badge bg-slate-100 text-slate-700">{{ certification.langue.getLabel() }}</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <a href="{{ certification.lienOfficiel }}" target="_blank" rel="noopener" class="block w-full md:w-auto px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700">
+                                Lien officiel
+                            </a>
+                            {% if certification.lienBon %}
+                                <a href="{{ certification.lienBon }}" target="_blank" rel="noopener" class="block w-full md:w-auto px-4 py-3 rounded-xl border border-deltaorange-300 bg-deltaorange-50 hover:bg-deltaorange-100 text-sm font-semibold text-deltaorange-900">
+                                    Bon facultatif
+                                </a>
+                            {% else %}
+                                <div class="w-full md:w-auto px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-500">
+                                    Bon facultatif: non disponible
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="w-full lg:w-96 shrink-0">
+                        {% if certification.image %}
+                            <img src="{{ asset('uploads/certifications/' ~ certification.image) }}" alt="{{ certification.nom }}" class="w-full h-64 object-cover rounded-xl border border-slate-200">
+                        {% else %}
+                            <div class="w-full h-64 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                                <span class="text-slate-500 font-semibold">Image de la certif</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">
+                    <div class="rounded-xl border border-slate-200 p-3 bg-white">
+                        <p class="text-xs uppercase text-slate-500">Validite</p>
+                        <p class="font-semibold text-slate-900">{{ certification.dureeValiditeMois > 0 ? certification.dureeValiditeMois ~ ' mois' : 'A vie' }}</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 p-3 bg-white">
+                        <p class="text-xs uppercase text-slate-500">Vues</p>
+                        <p class="font-semibold text-slate-900">{{ certification.nbVues }}</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 p-3 bg-white">
+                        <p class="text-xs uppercase text-slate-500">Favoris</p>
+                        <p class="font-semibold text-slate-900">{{ certification.favoriteCount }}</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 p-3 bg-white">
+                        <p class="text-xs uppercase text-slate-500">Publication</p>
+                        <p class="font-semibold text-slate-900">{{ certification.publishedAt ? certification.publishedAt|date('d/m/Y') : 'Non publiee' }}</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="soft-card p-5 md:p-6">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Description</h2>
+                <div class="rounded-xl border border-slate-200 bg-white p-4 md:p-5 text-slate-700 leading-relaxed">
+                    {{ certification.description|nl2br }}
+                </div>
+            </section>
+
+            {% if certification.prerequis %}
+                <section class="soft-card p-5 md:p-6">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Prerequis</h2>
+                    <div class="rounded-xl border border-slate-200 bg-white p-4 md:p-5 text-slate-700 leading-relaxed">
+                        {{ certification.prerequis|nl2br }}
+                    </div>
+                </section>
+            {% endif %}
+
+            <section class="soft-card p-5 md:p-6">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Etapes</h2>
+                {% if certification.etapes|length > 0 %}
+                    <div class="space-y-4">
+                        {% for etape in certification.etapes %}
+                            <article class="rounded-xl border border-slate-200 bg-white p-4">
+                                <div class="flex flex-col md:flex-row gap-4">
+                                    <div class="w-9 h-9 shrink-0 rounded-full bg-deltablue-600 text-white flex items-center justify-center font-bold">{{ etape.ordre }}</div>
+
+                                    <div class="flex-1">
+                                        <h3 class="text-lg font-semibold text-slate-900">{{ etape.titre }}</h3>
+                                        {% if etape.description %}
+                                            <p class="text-sm text-slate-600 mt-1">{{ etape.description }}</p>
+                                        {% endif %}
+                                        {% if etape.dureeMinutes %}
+                                            <p class="text-xs text-slate-500 mt-2">Duree estimee: {{ etape.dureeMinutes }} minutes</p>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="w-full md:w-64 shrink-0">
+                                        {% if etape.image %}
+                                            {% if etape.image starts with('http') %}
+                                                <img src="{{ etape.image }}" alt="{{ etape.titre }}" class="w-full h-28 object-cover rounded-lg border border-slate-200">
+                                            {% else %}
+                                                <img src="{{ asset('uploads/etapes/' ~ etape.image) }}" alt="{{ etape.titre }}" class="w-full h-28 object-cover rounded-lg border border-slate-200">
+                                            {% endif %}
+                                        {% else %}
+                                            <div class="w-full h-28 rounded-lg border border-slate-200 bg-slate-100 flex items-center justify-center">
+                                                <span class="text-xs text-slate-500 font-semibold">Image instructeur</span>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-slate-600">Aucune etape de preparation disponible.</p>
+                {% endif %}
+            </section>
+
+            <section class="soft-card p-5 md:p-6">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Actions</h2>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="{{ path('exam_start', {id: certification.id, type: 'blanc'}) }}" class="btn-accent text-center">Examen blanc</a>
+                    {% if is_granted('ROLE_USER') %}
+                        <a href="{{ path('exam_start', {id: certification.id, type: 'complet'}) }}" class="btn-primary text-center">Examen complet</a>
+                        <button
+                            type="button"
+                            class="btn-secondary text-center"
+                            data-controller="favorite"
+                            data-action="click->favorite#toggle"
+                            data-favorite-certification-id-value="{{ certification.id }}"
+                            data-favorite-favorite-url-value="{{ path('favorite_toggle', {id: certification.id}) }}"
+                            data-favorite-check-url-value="{{ path('favorite_check', {id: certification.id}) }}"
+                            data-favorite-csrf-token-value="{{ csrf_token('favorite_' ~ certification.id) }}"
+                        >
+                            Ajouter aux favoris
+                        </button>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="btn-primary text-center">Se connecter pour examen complet</a>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="soft-card p-5 md:p-6" id="avis">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Avis et evaluations</h2>
+
+                {% if app.user %}
+                    <div class="mb-8 p-5 bg-slate-50 rounded-xl border border-slate-200">
+                        <h3 class="text-lg font-semibold mb-4">Laisser un avis</h3>
+                        {{ form_start(ratingForm) }}
+                            <div class="mb-4">
+                                {{ form_label(ratingForm.note, null, {'label_attr': {'class': 'block text-sm font-medium text-slate-700 mb-1'}}) }}
+                                {{ form_widget(ratingForm.note) }}
+                            </div>
+                            <div class="mb-4">
+                                {{ form_label(ratingForm.comment, null, {'label_attr': {'class': 'block text-sm font-medium text-slate-700 mb-1'}}) }}
+                                {{ form_widget(ratingForm.comment) }}
+                                <div class="text-red-600 text-sm mt-1">{{ form_errors(ratingForm.comment) }}</div>
+                            </div>
+                            <button type="submit" class="btn-primary">Publier mon avis</button>
+                        {{ form_end(ratingForm) }}
+                    </div>
+                {% else %}
+                    <div class="bg-deltablue-50 p-4 rounded-xl border border-deltablue-200 mb-8 text-center">
+                        <p class="text-deltablue-800"><a href="{{ path('app_login') }}" class="font-bold underline">Connectez-vous</a> pour laisser un avis.</p>
+                    </div>
+                {% endif %}
+
+                <div class="space-y-6">
+                    {% set moderatedRatings = certification.ratings|filter(r => r.isModerated) %}
+                    {% if moderatedRatings is empty %}
+                        <div class="text-center py-8 bg-slate-50 rounded-xl border border-slate-200">
+                            <p class="text-slate-500 italic">Aucun avis pour le moment.</p>
+                        </div>
+                    {% else %}
+                        {% for rating in moderatedRatings %}
+                            <div class="border-b border-slate-200 pb-6 last:border-0 last:pb-0">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div>
+                                        <span class="font-semibold text-slate-900 block">{{ rating.user.fullName }}</span>
+                                        <span class="text-xs text-slate-500">{{ rating.createdAt|date('d/m/Y') }}</span>
+                                    </div>
+                                    <div class="text-deltaorange-600 font-semibold">{{ rating.note }}/5</div>
+                                </div>
+                                {% if rating.comment %}
+                                    <p class="text-slate-700 bg-slate-50 p-3 rounded-lg text-sm">{{ rating.comment }}</p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon Profil - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+        <div class="mb-6">
+            <a href="{{ path('user_profile_show') }}" class="text-deltablue-600 hover:text-deltablue-800 inline-flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Retour au profil
+            </a>
+        </div>
+
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">Modifier mon Profil</h1>
+
+        <div class="bg-white rounded-lg shadow-card p-8">
+            {{ form_start(profileForm) }}
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            {{ form_label(profileForm.prenom, 'Prénom', {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-2'}}) }}
+                            {{ form_widget(profileForm.prenom) }}
+                            {{ form_errors(profileForm.prenom) }}
+                        </div>
+                        <div>
+                            {{ form_label(profileForm.nom, 'Nom', {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-2'}}) }}
+                            {{ form_widget(profileForm.nom) }}
+                            {{ form_errors(profileForm.nom) }}
+                        </div>
+                    </div>
+
+                    <div>
+                        {{ form_label(profileForm.email, 'Adresse email', {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-2'}}) }}
+                        {{ form_widget(profileForm.email) }}
+                        <p class="text-xs text-gray-500 mt-1">L'email ne peut pas être modifié</p>
+                        {{ form_errors(profileForm.email) }}
+                    </div>
+
+                    <div class="pt-4 border-t">
+                        <button type="submit" class="btn-primary">
+                            Enregistrer les modifications
+                        </button>
+                        <a href="{{ path('user_profile_show') }}" class="btn-secondary ml-3">
+                            Annuler
+                        </a>
+                    </div>
+                </div>
+            {{ form_end(profileForm) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

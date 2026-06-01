@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon accueil - DeltaCertif{% endblock %}
+
+{% block body %}
+<div class="page-shell">
+    <section class="bg-gradient-to-r from-slate-900 via-deltablue-800 to-deltablue-600 text-white">
+        <div class="container mx-auto px-4 py-12 md:py-14">
+            <p class="text-sm uppercase tracking-[0.18em] text-cyan-100 mb-2">Espace connecte</p>
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Bonjour {{ app.user.fullName }}.</h1>
+            <p class="text-slate-100 max-w-2xl">Retrouvez vos examens recents, vos actions rapides et les certifications recommandees sur une seule page.</p>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="metric-card">
+                <p class="metric-label">Examens passes</p>
+                <p class="metric-value">{{ app.user.examens|length }}</p>
+            </div>
+            <div class="metric-card">
+                <p class="metric-label">Favoris</p>
+                <p class="metric-value">{{ app.user.favorites|length }}</p>
+            </div>
+            <div class="metric-card">
+                <p class="metric-label">Avis laisses</p>
+                <p class="metric-value">{{ app.user.ratings|length }}</p>
+            </div>
+            <div class="metric-card">
+                <p class="metric-label">Achats</p>
+                <p class="metric-value">{{ app.user.payments|length }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 pb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="soft-card p-6">
+                    <div class="section-head">
+                        <h2 class="text-xl font-bold text-slate-900">Examens recents</h2>
+                        <a href="{{ path('exam_history') }}" class="text-sm font-medium text-deltablue-700 hover:text-deltablue-800">Voir tout</a>
+                    </div>
+                    {% if recentExamens is empty %}
+                        <p class="text-slate-600">Vous n'avez pas encore passe d examen.</p>
+                    {% else %}
+                        <div class="space-y-3">
+                            {% for exam in recentExamens %}
+                                <a href="{{ path('exam_result', {id: exam.id}) }}" class="block border border-slate-200 rounded-xl p-4 hover:border-deltablue-300 hover:bg-slate-50 transition-all">
+                                    <p class="font-semibold text-slate-900">{{ exam.certification.nom }}</p>
+                                    <p class="text-sm text-slate-600">{{ exam.type.getLabel() }} - {{ exam.createdAt|date('d/m/Y H:i') }}</p>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="soft-card p-6">
+                    <div class="section-head">
+                        <h2 class="text-xl font-bold text-slate-900">Evenements a venir</h2>
+                        <a href="{{ path('events_list') }}" class="text-sm font-medium text-deltablue-700 hover:text-deltablue-800">Voir agenda</a>
+                    </div>
+                    {% if upcomingEvents is empty %}
+                        <p class="text-slate-600">Aucun evenement programme pour le moment.</p>
+                    {% else %}
+                        <div class="space-y-3">
+                            {% for event in upcomingEvents %}
+                                <div class="border border-slate-200 rounded-xl p-4">
+                                    <p class="font-semibold text-slate-900">{{ event.titre }}</p>
+                                    <p class="text-sm text-slate-600">{{ event.dateDebut|date('d/m/Y H:i') }} - {{ event.type.getLabel() }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <aside class="space-y-6">
+                <div class="soft-card p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Actions rapides</h3>
+                    <div class="space-y-2">
+                        <a href="{{ path('certifications_list') }}" class="block px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Explorer les certifications</a>
+                        <a href="{{ path('user_favorites_list') }}" class="block px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Mes favoris</a>
+                        <a href="{{ path('user_profile_show') }}" class="block px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Mon profil</a>
+                    </div>
+                </div>
+
+                <div class="soft-card p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Nouvelles certifications</h3>
+                    <div class="space-y-3">
+                        {% for certification in recentCertifications|slice(0, 3) %}
+                            <a href="{{ path('certification_show', {slug: certification.slug}) }}" class="block p-3 rounded-lg bg-slate-50 hover:bg-slate-100">
+                                <p class="font-semibold text-slate-900 text-sm">{{ certification.nom }}</p>
+                                <p class="text-xs text-slate-600">{{ certification.organisme.getLabel() }}</p>
+                            </a>
+                        {% else %}
+                            <p class="text-sm text-slate-600">Aucune nouveaute disponible.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 pb-20">
+        <div class="soft-card p-6 md:p-8">
+            <div class="section-head">
+                <h2 class="text-xl md:text-2xl font-bold text-slate-900">Populaires en ce moment</h2>
+                <a href="{{ path('certifications_list', {orderBy: 'popular'}) }}" class="text-sm font-medium text-deltablue-700 hover:text-deltablue-800">Voir plus</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for certification in popularCertifications|slice(0, 3) %}
+                    {% include 'components/_certification_card.html.twig' with {certification: certification} %}
+                {% else %}
+                    <div class="text-slate-500">Aucune donnee de popularite disponible.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

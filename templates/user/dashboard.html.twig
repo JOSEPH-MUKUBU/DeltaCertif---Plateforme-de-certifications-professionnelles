@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Dashboard - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container mx-auto px-4 py-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Bonjour, {{ user.fullName }}.</h1>
+        <p class="text-gray-600 mt-2">Bienvenue sur votre espace personnel DeltaCertif.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow-card p-6">
+            <p class="text-sm font-medium text-gray-600">Examens passes</p>
+            <p class="text-2xl font-bold text-gray-900">{{ user.examens|length }}</p>
+        </div>
+        <div class="bg-white rounded-lg shadow-card p-6">
+            <p class="text-sm font-medium text-gray-600">Certifications favorites</p>
+            <p class="text-2xl font-bold text-gray-900">{{ user.favorites|length }}</p>
+        </div>
+        <div class="bg-white rounded-lg shadow-card p-6">
+            <p class="text-sm font-medium text-gray-600">Avis laisses</p>
+            <p class="text-2xl font-bold text-gray-900">{{ user.ratings|length }}</p>
+        </div>
+        <div class="bg-white rounded-lg shadow-card p-6">
+            <p class="text-sm font-medium text-gray-600">Achats</p>
+            <p class="text-2xl font-bold text-gray-900">{{ user.payments|length }}</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+            <section class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Examens recents</h2>
+                    <a href="{{ path('exam_history') }}" class="text-sm text-deltablue-600 hover:text-deltablue-700">Voir tout</a>
+                </div>
+                {% if recentExamens is empty %}
+                    <p class="text-gray-600">Vous n avez pas encore passe d examen.</p>
+                {% else %}
+                    <div class="space-y-3">
+                        {% for exam in recentExamens %}
+                            <div class="border border-gray-200 rounded-lg p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="font-semibold text-gray-900">{{ exam.certification.nom }}</p>
+                                    <p class="text-sm text-gray-600">{{ exam.type.getLabel() }} - {{ exam.createdAt|date('d/m/Y H:i') }}</p>
+                                </div>
+                                <a href="{{ path('exam_result', {id: exam.id}) }}" class="btn-secondary text-sm">Details</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Evenements a venir</h2>
+                    <a href="{{ path('events_list') }}" class="text-sm text-deltablue-600 hover:text-deltablue-700">Voir tout</a>
+                </div>
+                {% if upcomingEvents is empty %}
+                    <p class="text-gray-600">Aucun evenement a venir pour le moment.</p>
+                {% else %}
+                    <div class="space-y-3">
+                        {% for event in upcomingEvents|slice(0, 5) %}
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <p class="font-semibold text-gray-900">{{ event.titre }}</p>
+                                <p class="text-sm text-gray-600">{{ event.dateDebut|date('d/m/Y H:i') }} - {{ event.type.getLabel() }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+
+        <aside class="space-y-6">
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Mon profil</h3>
+                <p class="text-sm text-gray-700 mb-1">{{ user.fullName }}</p>
+                <p class="text-sm text-gray-700 mb-4">{{ user.email }}</p>
+                <a href="{{ path('user_profile_show') }}" class="w-full btn-secondary block text-center">Modifier mon profil</a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Actions rapides</h3>
+                <div class="space-y-2">
+                    <a href="{{ path('certifications_list') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">Explorer les certifications</a>
+                    <a href="{{ path('user_favorites_list') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">Mes favoris</a>
+                    <a href="{{ path('events_list') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">Evenements</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

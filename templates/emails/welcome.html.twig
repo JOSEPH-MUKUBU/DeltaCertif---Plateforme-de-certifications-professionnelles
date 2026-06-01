@@ -1,0 +1,17 @@
+{% extends 'base_email.html.twig' %}
+
+{% block title %}Bienvenue sur DeltaCertif{% endblock %}
+
+{% block body %}
+    <h1>Bienvenue, {{ userName }} !</h1>
+    <p>Nous sommes ravis de vous compter parmi nous.</p>
+    <p>Sur DeltaCertif, vous pouvez :</p>
+    <ul>
+        <li>Vous entraîner avec des examens blancs conformes.</li>
+        <li>Suivre votre progression.</li>
+        <li>Obtenir des réductions sur les certifications officielles.</li>
+    </ul>
+    <p>
+        <a href="{{ url('certifications_list') }}" class="button">Découvrir les certifications</a>
+    </p>
+{% endblock %}

@@ -1,0 +1,7 @@
+<svg width="240" height="56" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="52" height="52" rx="12" fill="#0F3D7A"/>
+  <path d="M17 20C17 17.7909 18.7909 16 21 16H35C37.2091 16 39 17.7909 39 20V26.5C39 35.0604 33.4104 42.6185 25.25 45C17.0896 42.6185 11.5 35.0604 11.5 26.5V20H17Z" fill="#1B63B7"/>
+  <path d="M21 29.5L24.5 33L31 26.5" stroke="#F5F9FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="27" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">DeltaCertif</text>
+  <text x="64" y="43" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">CERTIFICATION PLATFORM</text>
+</svg>

@@ -1,0 +1,60 @@
+<div class="cert-card">
+    {% if certification.image %}
+        <img src="{{ asset('uploads/certifications/' ~ certification.image) }}" alt="{{ certification.nom }}" class="w-full h-48 object-cover" loading="lazy">
+    {% else %}
+        <div class="w-full h-48 bg-gradient-to-br from-deltablue-400 to-deltablue-600 flex items-center justify-center">
+            <span class="text-white text-4xl">{{ certification.organisme.getLabel()|slice(0, 2) }}</span>
+        </div>
+    {% endif %}
+
+    <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+            <span class="badge {{ certification.organisme.getBadgeClass() }}">{{ certification.organisme.getLabel() }}</span>
+            <span class="badge {{ certification.niveau.getBadgeClass() }}">{{ certification.niveau.getLabel() }}</span>
+        </div>
+
+        <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-deltablue-500">
+            <a href="{{ path('certification_show', {slug: certification.slug}) }}">{{ certification.nom }}</a>
+        </h3>
+
+        <div class="flex items-center text-sm text-gray-500 space-x-4 mb-3">
+            <span>{{ certification.publishedAt|date('d/m/Y') }}</span>
+            {% if certification.dureeValiditeMois > 0 %}
+                <span>{{ certification.dureeValiditeMois }} mois</span>
+            {% endif %}
+            <span>{{ certification.langue.getLabel() }}</span>
+        </div>
+
+        {% if certification.ratingCount > 0 %}
+            <div class="flex items-center mb-3">
+                <div class="flex text-deltaorange-500">
+                    {% set avgRating = certification.averageRating %}
+                    {% for i in 1..5 %}
+                        <svg class="w-4 h-4 {% if i <= avgRating %}fill-current{% else %}stroke-current fill-none{% endif %}" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    {% endfor %}
+                </div>
+                <span class="ml-2 text-sm text-gray-600">({{ certification.ratingCount }} avis)</span>
+            </div>
+        {% endif %}
+
+        <div class="flex items-center justify-between mt-4">
+            <a href="{{ path('certification_show', {slug: certification.slug}) }}" class="btn-primary text-sm">Decouvrir</a>
+            {% if is_granted('ROLE_USER') %}
+                <button
+                    type="button"
+                    class="btn-secondary text-sm"
+                    data-controller="favorite"
+                    data-action="click->favorite#toggle"
+                    data-favorite-certification-id-value="{{ certification.id }}"
+                    data-favorite-favorite-url-value="{{ path('favorite_toggle', {id: certification.id}) }}"
+                    data-favorite-check-url-value="{{ path('favorite_check', {id: certification.id}) }}"
+                    data-favorite-csrf-token-value="{{ csrf_token('favorite_' ~ certification.id) }}"
+                >
+                    Favori
+                </button>
+            {% endif %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+scheb_two_factor:
+    totp:
+        enabled: true
+        server_name: DeltaCertif
+        issuer: DeltaCertif
+        template: security/2fa/login.html.twig
+        
+    security_tokens:
+        - Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken
+        - Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken

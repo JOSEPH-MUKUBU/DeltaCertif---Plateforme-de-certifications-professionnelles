@@ -1,0 +1,9 @@
+###> symfony/routing ###
+# Contrôleurs automatiques depuis les annotations/attributs
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+
+###< symfony/routing ###

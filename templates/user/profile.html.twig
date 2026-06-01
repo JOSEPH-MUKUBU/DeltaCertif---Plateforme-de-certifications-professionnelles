@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">Mon profil</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-6">
+            <section class="bg-white rounded-lg shadow-card p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Informations personnelles</h2>
+                <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <dt class="text-gray-600">Prenom</dt>
+                        <dd class="font-semibold text-gray-900">{{ app.user.prenom ?: '-' }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-gray-600">Nom</dt>
+                        <dd class="font-semibold text-gray-900">{{ app.user.nom ?: '-' }}</dd>
+                    </div>
+                    <div class="md:col-span-2">
+                        <dt class="text-gray-600">Email</dt>
+                        <dd class="font-semibold text-gray-900">{{ app.user.email }}</dd>
+                    </div>
+                </dl>
+                <div class="mt-6 flex gap-3">
+                    <a href="{{ path('user_profile_edit') }}" class="btn-primary">Modifier les informations</a>
+                    <a href="{{ path('user_profile_change_password') }}" class="btn-secondary">Changer le mot de passe</a>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-lg shadow-card p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Comptes connectes</h2>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border border-gray-200 rounded-md p-3">
+                        <span class="text-sm font-medium text-gray-700">Google</span>
+                        {% if app.user.googleId %}
+                            <span class="text-sm text-green-700">Connecte</span>
+                        {% else %}
+                            <a href="{{ path('oauth_google_start') }}" class="text-sm text-deltablue-600 hover:text-deltablue-700">Connecter</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="space-y-6">
+            <section class="bg-white rounded-lg shadow-card p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Securite</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-700">Authentification a deux facteurs</span>
+                        <span class="text-xs {% if app.user.isTwoFactorEnabled %}text-green-600{% else %}text-gray-500{% endif %}">
+                            {{ app.user.isTwoFactorEnabled ? 'Activee' : 'Desactivee' }}
+                        </span>
+                    </div>
+                    <a href="{{ path('app_2fa_enable') }}" class="w-full btn-secondary block text-center text-sm">Configurer 2FA</a>
+                </div>
+            </section>
+        </aside>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    csrf_protection: true
+    default_locale: fr
+    
+parameters:
+    upload_directory: '%kernel.project_dir%/public/uploads/certifications'
+    avatar_directory: '%kernel.project_dir%/public/uploads/avatars'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $targetDirectory: '%upload_directory%'
+
+    App\Service\FileUploader:
+        arguments:
+            $targetDirectory: '%upload_directory%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'

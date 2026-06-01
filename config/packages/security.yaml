@@ -1,0 +1,52 @@
+security:
+    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+    
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    providers:
+        # used to reload user from session & other features (e.g. switch_user)
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+    
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        
+        main:
+            lazy: true
+            provider: app_user_provider
+            
+            # Authentification standard
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+            
+            # Déconnexion
+            logout:
+                path: app_logout
+                # where to redirect after logout
+                target: home
+            # Authentification 2FA
+            two_factor:
+                auth_form_path: 2fa_login
+                check_path: 2fa_login_check
+
+            # Se souvenir de moi
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 2592000
+                path: /
+                always_remember_me: false
+
+    # Contrôle d'accès
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/user, roles: ROLE_USER }
+        - { path: ^/2fa, roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }
+        - { path: ^/logout, roles: PUBLIC_ACCESS }
+

@@ -1,0 +1,128 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Résultat Examen - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="min-h-screen bg-gray-50 py-12">
+    <div class="container mx-auto px-4">
+        {# Résultat principal #}
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-lg shadow-card p-8 mb-8">
+                <div class="text-center">
+                    {% if examen.estReussi %}
+                        <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-3xl font-bold text-green-600 mb-2">Felicitations !</h1>
+                        <p class="text-gray-600 mb-6">Vous avez réussi l'examen</p>
+                    {% else %}
+                        <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-12 h-12 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-3xl font-bold text-red-600 mb-2">Pas encore réussi</h1>
+                        <p class="text-gray-600 mb-6">Continuez vos efforts, vous y êtes presque !</p>
+                    {% endif %}
+
+                    {# Score #}
+                    <div class="text-6xl font-bold text-gray-900 mb-2">
+                        {{ examen.score|number_format(0) }}%
+                    </div>
+                    <p class="text-gray-600">Score obtenu</p>
+
+                    {# Barre de progression #}
+                    <div class="mt-6 w-full bg-gray-200 rounded-full h-4">
+                        <div class="h-4 rounded-full transition-all {{ examen.estReussi ? 'bg-green-500' : 'bg-red-500' }}" 
+                             style="width: {{ examen.score }}%"></div>
+                    </div>
+                    <div class="mt-2 text-sm text-gray-600">
+                        Seuil de réussite : 70%
+                    </div>
+                </div>
+            </div>
+
+            {# Détails #}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Questions totales</p>
+                            <p class="text-2xl font-bold text-gray-900">{{ examen.questions|length }}</p>
+                        </div>
+                        <svg class="w-12 h-12 text-deltablue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Certification</p>
+                            <p class="text-lg font-bold text-gray-900">{{ examen.certification.nom|slice(0, 20) }}...</p>
+                        </div>
+                        <svg class="w-12 h-12 text-deltaorange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Type d'examen</p>
+                            <p class="text-lg font-bold text-gray-900">{{ examen.type.getLabel() }}</p>
+                        </div>
+                        <svg class="w-12 h-12 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            {# Actions #}
+            <div class="bg-white rounded-lg shadow-card p-8">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Que faire ensuite ?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="{{ path('certification_show', {slug: examen.certification.slug}) }}" 
+                       class="block p-4 border-2 border-gray-200 rounded-lg hover:border-deltablue-500 transition-colors">
+                        <h3 class="font-semibold text-gray-900 mb-1">Reviser le contenu</h3>
+                        <p class="text-sm text-gray-600">Retournez sur la page de la certification</p>
+                    </a>
+
+                    {% if not examen.estReussi %}
+                        <a href="{{ path('exam_start', {id: examen.certification.id, type: examen.type.value|lower}) }}" 
+                           class="block p-4 border-2 border-deltablue-500 bg-deltablue-50 rounded-lg hover:bg-deltablue-100 transition-colors">
+                            <h3 class="font-semibold text-deltablue-900 mb-1">Retenter l'examen</h3>
+                            <p class="text-sm text-deltablue-700">Essayez de nouveau pour améliorer votre score</p>
+                        </a>
+                    {% else %}
+                        {% if examen.type.value == 'BLANC' %}
+                            <a href="{{ path('exam_start', {id: examen.certification.id, type: 'complet'}) }}" 
+                               class="block p-4 border-2 border-green-500 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                                <h3 class="font-semibold text-green-900 mb-1">Passer l'examen complet</h3>
+                                <p class="text-sm text-green-700">Obtenez votre certification officielle</p>
+                            </a>
+                        {% endif %}
+                    {% endif %}
+
+                    <a href="{{ path('certifications_list') }}" 
+                       class="block p-4 border-2 border-gray-200 rounded-lg hover:border-deltablue-500 transition-colors">
+                        <h3 class="font-semibold text-gray-900 mb-1">Autres certifications</h3>
+                        <p class="text-sm text-gray-600">Decouvrez d'autres certifications</p>
+                    </a>
+
+                    <a href="{{ path('user_dashboard') }}" 
+                       class="block p-4 border-2 border-gray-200 rounded-lg hover:border-deltablue-500 transition-colors">
+                        <h3 class="font-semibold text-gray-900 mb-1">Mon tableau de bord</h3>
+                        <p class="text-sm text-gray-600">Voir tous vos examens</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

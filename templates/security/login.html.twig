@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - {{ parent() }}{% endblock %}
+{% block navigation %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block body %}
+<div class="auth-shell">
+    <div class="auth-layout">
+        <section class="auth-brand">
+            <a href="{{ path('home') }}" class="inline-flex items-center mb-10">
+                <img src="{{ asset('images/deltacertif-logo.svg') }}" alt="DeltaCertif" class="h-11 w-auto">
+            </a>
+            <p class="text-xs uppercase tracking-[0.25em] text-cyan-100 mb-3">Espace membre</p>
+            <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-4">Connectez-vous a votre espace DeltaCertif.</h1>
+            <p class="text-slate-100 mb-10">Retrouvez vos examens, vos favoris et votre progression de certification en un seul endroit.</p>
+            <div class="space-y-3 text-sm text-cyan-50">
+                <p>Acces securise avec verification 2FA.</p>
+                <p>Historique des examens et scores detailes.</p>
+                <p>Parcours personnalise selon vos objectifs.</p>
+            </div>
+        </section>
+
+        <section class="auth-form-wrap">
+            <div class="max-w-md">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Connexion</h2>
+                <p class="text-sm text-slate-600 mb-7">
+                    Pas encore de compte ?
+                    <a href="{{ path('app_register') }}" class="font-semibold text-deltablue-700 hover:text-deltablue-800">Creer un compte</a>
+                </p>
+
+                {% if error %}
+                    <div class="rounded-xl border border-red-200 bg-red-50 p-4 mb-6">
+                        <p class="text-sm text-red-700">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+                    </div>
+                {% endif %}
+
+                <form action="{{ path('app_login') }}" method="post" class="space-y-5">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <div>
+                        <label for="inputEmail" class="block text-sm font-medium text-slate-700 mb-2">Adresse email</label>
+                        <input id="inputEmail" name="_username" type="email" value="{{ last_username }}" autocomplete="email" required class="input-field" placeholder="votre@email.com">
+                    </div>
+
+                    <div>
+                        <label for="inputPassword" class="block text-sm font-medium text-slate-700 mb-2">Mot de passe</label>
+                        <input id="inputPassword" name="_password" type="password" autocomplete="current-password" required class="input-field" placeholder="Votre mot de passe">
+                    </div>
+
+                    <div class="flex items-center justify-between text-sm">
+                        <label for="remember_me" class="inline-flex items-center text-slate-700">
+                            <input id="remember_me" name="_remember_me" type="checkbox" class="rounded border-slate-300 text-deltablue-600 focus:ring-deltablue-500 mr-2">
+                            Se souvenir de moi
+                        </label>
+                        <a href="{{ path('app_forgot_password') }}" class="font-semibold text-deltablue-700 hover:text-deltablue-800">Mot de passe oublie</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full text-center">Se connecter</button>
+
+                    <div class="relative py-1">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-slate-200"></div>
+                        </div>
+                        <div class="relative flex justify-center text-xs uppercase tracking-[0.18em]">
+                            <span class="px-3 bg-white text-slate-400">Ou</span>
+                        </div>
+                    </div>
+
+                    <a href="{{ path('oauth_google_start') }}" class="block w-full text-center border border-slate-300 rounded-button px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                        Continuer avec Google
+                    </a>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base_email.html.twig' %}
+
+{% block title %}Resultat de votre examen{% endblock %}
+
+{% block content %}
+<h2 style="margin-top:0;">Resultat de votre examen</h2>
+<p>Bonjour {{ userName }},</p>
+<p>Examen: <strong>{{ examName }}</strong></p>
+<p>Score: <strong>{{ score|number_format(0) }}%</strong></p>
+<p>{{ isPassed ? 'Felicitations, vous avez reussi.' : 'Votre score est en dessous du seuil. Continuez votre preparation.' }}</p>
+{% endblock %}

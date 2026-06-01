@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - DeltaCertif{% endblock %}
+
+{% block body %}
+<div class="page-shell">
+    <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-deltablue-800 to-deltablue-600 text-white">
+        <div class="hero-orb w-80 h-80 bg-cyan-300 -top-20 -left-20 animate-float"></div>
+        <div class="hero-orb w-96 h-96 bg-orange-300 -bottom-20 -right-20 animate-float" style="animation-delay: 1.5s;"></div>
+
+        <div class="container mx-auto px-4 py-20 md:py-24 relative">
+            <div class="max-w-4xl">
+                <p class="uppercase tracking-[0.3em] text-xs text-cyan-100 mb-4">Plateforme de preparation certif</p>
+                <h1 class="hero-title mb-6">Accedez aux certifications tech, preparez-vous mieux, avancez plus vite.</h1>
+                <p class="hero-subtitle mb-10">DeltaCertif centralise les opportunites, les parcours de preparation et les examens blancs pour vous aider a obtenir des resultats concrets.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="{{ path('certifications_list') }}" class="btn-accent text-center">Explorer les certifications</a>
+                    <a href="{{ path('app_register') }}" class="btn-secondary text-center">Creer un compte</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container mx-auto px-4 -mt-10 md:-mt-12 relative z-10 mb-16">
+        <div class="soft-card p-5 md:p-6">
+            <form action="{{ path('certifications_list') }}" method="get" class="flex flex-col md:flex-row gap-3">
+                <input type="text" name="search" placeholder="Rechercher une certification, un domaine, un organisme" class="input-field flex-1">
+                <button type="submit" class="btn-primary whitespace-nowrap">Rechercher</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="container mx-auto px-4 mb-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="{{ path('certifications_list', {categorie: 'CLOUD'}) }}" class="metric-card">
+                <p class="metric-label">Categorie</p>
+                <p class="font-bold text-slate-900">Cloud</p>
+            </a>
+            <a href="{{ path('certifications_list', {categorie: 'DATA'}) }}" class="metric-card">
+                <p class="metric-label">Categorie</p>
+                <p class="font-bold text-slate-900">Data</p>
+            </a>
+            <a href="{{ path('certifications_list', {categorie: 'DEV'}) }}" class="metric-card">
+                <p class="metric-label">Categorie</p>
+                <p class="font-bold text-slate-900">Developpement</p>
+            </a>
+            <a href="{{ path('certifications_list', {categorie: 'SECURITE'}) }}" class="metric-card">
+                <p class="metric-label">Categorie</p>
+                <p class="font-bold text-slate-900">Securite</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 mb-16">
+        <div class="section-head">
+            <h2 class="section-title">Dernieres certifications</h2>
+            <a href="{{ path('certifications_list') }}" class="text-deltablue-700 font-medium hover:text-deltablue-800">Tout voir</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for certification in recentCertifications %}
+                {% include 'components/_certification_card.html.twig' with {certification: certification} %}
+            {% else %}
+                <div class="col-span-full soft-card p-10 text-center text-slate-500">Aucune certification publiee pour le moment.</div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 mb-16">
+        <div class="section-head">
+            <h2 class="section-title">Les plus populaires</h2>
+            <a href="{{ path('certifications_list', {orderBy: 'popular'}) }}" class="text-deltablue-700 font-medium hover:text-deltablue-800">Tout voir</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for certification in popularCertifications %}
+                {% include 'components/_certification_card.html.twig' with {certification: certification} %}
+            {% else %}
+                <div class="col-span-full soft-card p-10 text-center text-slate-500">Pas encore de donnees de popularite.</div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 pb-16" id="how-it-works">
+        <div class="soft-card p-6 md:p-8">
+            <h2 class="section-title mb-6">Comment ca marche</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="text-xs uppercase tracking-[0.18em] text-deltablue-700 mb-2">Etape 1</p>
+                    <h3 class="font-bold text-slate-900 mb-2">Choisissez une certif</h3>
+                    <p class="text-sm text-slate-600">Filtrez par organisme, niveau, langue et trouvez une cible adaptee a votre profil.</p>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="text-xs uppercase tracking-[0.18em] text-deltablue-700 mb-2">Etape 2</p>
+                    <h3 class="font-bold text-slate-900 mb-2">Suivez le parcours</h3>
+                    <p class="text-sm text-slate-600">Travaillez les etapes de preparation et suivez votre progression dans votre espace.</p>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="text-xs uppercase tracking-[0.18em] text-deltablue-700 mb-2">Etape 3</p>
+                    <h3 class="font-bold text-slate-900 mb-2">Passez les examens</h3>
+                    <p class="text-sm text-slate-600">Entrainez-vous en blanc, analysez vos scores puis passez a l examen complet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="px-4 pb-20">
+        <div class="container mx-auto">
+            <div class="rounded-2xl bg-gradient-to-r from-deltaorange-500 to-deltaorange-600 text-white p-8 md:p-10">
+                <div class="max-w-3xl">
+                    <h2 class="text-3xl font-bold mb-3">Pret a demarrer votre progression ?</h2>
+                    <p class="text-orange-50 mb-6">Inscrivez-vous et profitez d une interface personnalisee, de favoris, d historiques et d examens pratiques.</p>
+                    <a href="{{ path('app_register') }}" class="btn-secondary inline-block">Creer un compte gratuit</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

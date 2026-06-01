@@ -1,0 +1,104 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}
+    <h1 class="text-3xl font-bold text-gray-900">
+        <i class="fa fa-tachometer-alt mr-2"></i>
+        Tableau de bord DeltaCertif
+    </h1>
+{% endblock %}
+
+{% block main %}
+    <div class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">Certifications</p>
+                        <p class="text-3xl font-bold text-deltablue-600">--</p>
+                    </div>
+                    <div class="w-12 h-12 bg-deltablue-100 rounded-lg flex items-center justify-center">
+                        <i class="fa fa-certificate text-2xl text-deltablue-600"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">Utilisateurs</p>
+                        <p class="text-3xl font-bold text-green-600">--</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fa fa-users text-2xl text-green-600"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">Examens passes</p>
+                        <p class="text-3xl font-bold text-deltaorange-600">--</p>
+                    </div>
+                    <div class="w-12 h-12 bg-deltaorange-100 rounded-lg flex items-center justify-center">
+                        <i class="fa fa-file-alt text-2xl text-deltaorange-600"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">Revenus</p>
+                        <p class="text-3xl font-bold text-purple-600">-- EUR</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fa fa-euro-sign text-2xl text-purple-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-card p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">
+                <i class="fa fa-bolt mr-2"></i>
+                Actions rapides
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="{{ path('admin_certification_new') }}"
+                   class="block p-4 border-2 border-deltablue-500 bg-deltablue-50 rounded-lg hover:bg-deltablue-100 transition-colors">
+                    <i class="fa fa-plus-circle text-deltablue-600 mr-2"></i>
+                    Nouvelle certification
+                </a>
+                <a href="{{ path('admin', {crudAction: 'new', crudControllerFqcn: 'App\\Controller\\Admin\\QuestionCrudController'}) }}"
+                   class="block p-4 border-2 border-green-500 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                    <i class="fa fa-question-circle text-green-600 mr-2"></i>
+                    Nouvelle question
+                </a>
+                <a href="{{ path('admin_evenement_new') }}"
+                   class="block p-4 border-2 border-deltaorange-500 bg-deltaorange-50 rounded-lg hover:bg-deltaorange-100 transition-colors">
+                    <i class="fa fa-calendar-plus text-deltaorange-600 mr-2"></i>
+                    Nouvel evenement
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">
+                    <i class="fa fa-clock mr-2"></i>
+                    Avis recents a moderer
+                </h2>
+                <p class="text-gray-600">Aucun avis en attente de moderation</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">
+                    <i class="fa fa-user-plus mr-2"></i>
+                    Nouveaux utilisateurs
+                </h2>
+                <p class="text-gray-600">Aucun nouvel utilisateur aujourd hui</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

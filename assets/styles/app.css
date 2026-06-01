@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Styles personnalisés DeltaCertif */
+@layer components {
+  .btn-primary {
+    @apply bg-deltablue-600 text-white px-6 py-3 rounded-button hover:bg-deltablue-700 transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-gray-800 px-6 py-3 rounded-button border border-gray-300 hover:bg-gray-100 transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply bg-deltaorange-500 text-white px-6 py-3 rounded-button hover:bg-deltaorange-600 transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+
+  .cert-card {
+    @apply bg-white rounded-card shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden border border-gray-100;
+  }
+
+  .cert-card:hover {
+    @apply transform -translate-y-1;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-button bg-white focus:outline-none focus:ring-2 focus:ring-deltablue-500 focus:border-transparent;
+  }
+
+  .badge {
+    @apply inline-block px-3 py-1 text-xs font-semibold rounded-full uppercase;
+  }
+
+  .badge-google {
+    @apply bg-blue-100 text-blue-800;
+  }
+
+  .badge-microsoft {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-aws {
+    @apply bg-orange-100 text-orange-800;
+  }
+
+  .badge-debutant {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-intermediaire {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+
+  .badge-avance {
+    @apply bg-orange-100 text-orange-800;
+  }
+
+  .badge-expert {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .page-shell {
+    @apply bg-gradient-to-b from-slate-50 via-white to-blue-50;
+  }
+
+  .soft-card {
+    @apply bg-white border border-gray-200 rounded-2xl shadow-sm;
+  }
+
+  .hero-orb {
+    @apply absolute rounded-full blur-3xl opacity-20 pointer-events-none;
+  }
+
+  .hero-title {
+    @apply text-4xl md:text-6xl font-extrabold tracking-tight leading-tight;
+  }
+
+  .hero-subtitle {
+    @apply text-lg md:text-xl text-slate-200 max-w-2xl;
+  }
+
+  .auth-shell {
+    @apply min-h-screen page-shell py-12 px-4;
+  }
+
+  .auth-layout {
+    @apply max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white;
+  }
+
+  .auth-brand {
+    @apply bg-gradient-to-br from-deltablue-700 via-deltablue-600 to-slate-800 text-white p-10 lg:p-14 relative;
+  }
+
+  .auth-form-wrap {
+    @apply p-8 md:p-10 lg:p-12 bg-white;
+  }
+
+  .metric-card {
+    @apply soft-card p-5 hover:shadow-md transition-all duration-300;
+  }
+
+  .metric-value {
+    @apply text-3xl font-extrabold text-slate-900;
+  }
+
+  .metric-label {
+    @apply text-sm text-slate-600;
+  }
+
+  .section-head {
+    @apply flex items-center justify-between mb-6;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-slate-900;
+  }
+}
+
+/* Animations personnalisées */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
